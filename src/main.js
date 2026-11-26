@@ -1,18 +1,17 @@
 import "./style.css";
+import { render } from "./dom.js";
 import { estado } from "./estado.js";
-import { contarPendientes, contarCompletadas } from "./tareas.js";
+
 
 console.table(estado.tareas);
 
-const pendientes = contarPendientes(estado.tareas);
-const completadas = contarCompletadas(estado.tareas);
+
 
 const titulo = document.querySelector("h1");
 titulo.textContent = "Gestor de tareas";
 titulo.classList.add("titulo");
 
-const resumen = document.querySelector("#resumen");
-resumen.textContent = `Tienes ${contarPendientes(estado.tareas)} tareas pendientes`;
+
 
 const lista = document.querySelector("#lista");
 
@@ -53,3 +52,4 @@ Array.from(demos).forEach((li) => {
 // La NodeList de querySelectorAll (mini-reto 2) es ESTÁTICA: es una "foto"
 // del momento en que se hizo la consulta y no cambia aunque el DOM cambie.
 
+render();
