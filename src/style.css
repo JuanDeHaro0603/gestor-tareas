@@ -294,3 +294,14 @@ code {
     border-right-color: var(--border);
   }
 }
+.titulo {
+  font-size: 2rem;
+  color: #2c3e50;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.completada {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
