@@ -1,5 +1,5 @@
 import { estado } from "./estado.js";
-import { contarPendientes } from "./tareas.js";
+import { contarPendientes, contarCompletadas } from "./tareas.js";
 
 export function render() {
   const lista = document.querySelector("#lista");
@@ -21,5 +21,6 @@ export function render() {
   });
 
   // Actualizar el resumen
-  resumen.textContent = `Tienes ${contarPendientes(estado.tareas)} tareas pendientes`;
+  resumen.textContent = `${contarCompletadas(estado.tareas)} completadas · ${contarPendientes(estado.tareas)} pendientes`;
+
 }
