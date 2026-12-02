@@ -162,8 +162,7 @@ code {
   margin: 0 auto;
   text-align: center;
   border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
+  min-height: 100svh;  display: flex;
   flex-direction: column;
   box-sizing: border-box;
 }
@@ -304,4 +303,23 @@ code {
 .completada {
   text-decoration: line-through;
   opacity: 0.5;
+}
+.aprobado {
+  color: #2e7d32;
+}
+
+.suspenso {
+  color: #c62828;
+  font-weight: bold;
+}
+#notas {
+  max-width: 1126px;
+  margin: 0 auto;
+  padding: 32px 20px;
+  text-align: center;
+}
+
+#notas ul {
+  list-style: none;
+  padding: 0;
 }
