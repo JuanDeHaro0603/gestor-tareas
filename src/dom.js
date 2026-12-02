@@ -9,18 +9,31 @@ export function render() {
   lista.replaceChildren();
 
   // Un li por cada tarea
-  estado.tareas.forEach((tarea) => {
+  for (const tarea of estado.tareas) {
     const li = document.createElement("li");
-    li.textContent = tarea.texto;
+    li.dataset.id = String(tarea.id); // genera data-id="..."
 
     if (tarea.completada) {
       li.classList.add("completada");
     }
 
+    const span = document.createElement("span");
+    span.textContent = tarea.texto;
+
+    const btnToggle = document.createElement("button");
+    btnToggle.textContent = tarea.completada ? "Desmarcar" : "Completar";
+    btnToggle.dataset.accion = "toggle"; // genera data-accion="toggle"
+
+    const btnBorrar = document.createElement("button");
+    btnBorrar.textContent = "✕";
+    btnBorrar.dataset.accion = "borrar"; // genera data-accion="borrar"
+
+    li.append(span, btnToggle, btnBorrar);
     lista.append(li);
-  });
+  }
 
   // Actualizar el resumen
-  resumen.textContent = `${contarCompletadas(estado.tareas)} completadas · ${contarPendientes(estado.tareas)} pendientes`;
-
+  const pendientes = contarPendientes(estado.tareas);
+  const completadas = contarCompletadas(estado.tareas);
+  resumen.textContent = `${completadas} completadas · ${pendientes} pendientes`;
 }

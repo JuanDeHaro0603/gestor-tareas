@@ -1,6 +1,7 @@
 import "./style.css";
 import { render } from "./dom.js";
 import { estado } from "./estado.js";
+import { agregarTarea, toggleTarea, borrarTarea } from "./tareas.js";
 
 
 console.table(estado.tareas);
@@ -53,3 +54,45 @@ Array.from(demos).forEach((li) => {
 // del momento en que se hizo la consulta y no cambia aunque el DOM cambie.
 
 render();
+// Botón de modo oscuro
+const btnTema = document.querySelector("#btn-tema");
+
+btnTema.addEventListener("click", (e) => {
+  console.log("Tipo de evento:", e.type);
+  console.log("Elemento pulsado:", e.target);
+  document.body.classList.toggle("oscuro");
+});
+
+// Formulario para crear tareas
+const form = document.querySelector("#form-tarea");
+const input = document.querySelector("#input-tarea");
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const texto = input.value.trim();
+  if (!texto) return;
+
+  estado.tareas = agregarTarea(estado.tareas, texto);
+  input.value = "";
+  input.focus();
+  render();
+});
+
+// Delegación de eventos en la lista (usa la const lista que ya tienes arriba)
+lista.addEventListener("click", (e) => {
+  const boton = e.target.closest("button[data-accion]");
+  if (!boton) return;
+
+  const li = boton.closest("li");
+  const id = Number(li.dataset.id);
+  const accion = boton.dataset.accion;
+
+  if (accion === "toggle") {
+    estado.tareas = toggleTarea(estado.tareas, id);
+    render();
+  } else if (accion === "borrar") {
+    estado.tareas = borrarTarea(estado.tareas, id);
+    render();
+  }
+});
